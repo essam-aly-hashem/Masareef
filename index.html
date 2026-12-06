@@ -1,0 +1,841 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#eef1f3">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="مصاريفي">
+<title>مصاريفي اليومية</title>
+<style>
+:root{
+  --bg:#eef1f3; --page:#ffffff; --raised:#f3f5f6; --ink:#16222b;
+  --ink2:#44525d; --ink3:#5f6d78;
+  --hair:#e1e6e9; --hair2:#c9d1d6;
+  --accent:#0d5c63; --accent2:#0a484e; --accentsoft:#e3f0f1;
+  --red:#b3261e; --redsoft:#fbe9e7; --white:#fff;
+  --shadow:0 1px 2px rgba(22,34,43,.06),0 6px 18px rgba(22,34,43,.06);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);min-height:100%}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,"Noto Sans Arabic","Noto Kufi Arabic",Arial,sans-serif;
+  color:var(--ink);-webkit-text-size-adjust:100%;line-height:1.55;font-size:15px;
+}
+.wrap{max-width:540px;margin:0 auto;padding:14px 14px 56px}
+.card{background:transparent;padding:0;box-shadow:none}
+h1{font-size:24px;line-height:1.25;margin:4px 2px 2px;font-weight:800;letter-spacing:-.01em}
+.sub{margin:0 2px 16px;color:var(--ink2);font-size:14px}
+h2{font-size:16px;margin:0 0 12px;font-weight:700;color:var(--ink)}
+.group{margin-top:14px;padding:18px 16px;background:var(--page);border-radius:18px;box-shadow:var(--shadow)}
+.group:first-of-type{margin-top:0}
+.note{margin:10px 0 0;color:var(--ink2);font-size:13.5px;line-height:1.65}
+.sum{margin:14px 0 0;display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-top:1px solid var(--hair);padding-top:14px;font-size:15px;font-weight:600}
+.sum strong{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+.status{color:var(--ink3);font-size:13px;margin:10px 0 0;min-height:18px}
+.status.bad{color:var(--red);font-weight:700}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (min-width:520px){.grid2{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0;font-size:14px;font-weight:600;color:var(--ink2)}
+.field input{
+  width:100%;min-width:0;font:inherit;font-size:18px;font-weight:600;color:var(--ink);min-height:50px;
+  padding:6px 14px;border:1.5px solid var(--hair2);border-radius:12px;background:var(--white);text-align:start;
+  font-variant-numeric:tabular-nums;
+}
+.field input::placeholder{color:#8a97a1}
+.field input:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px rgba(13,92,99,.18)}
+.field input:disabled{opacity:.6}
+.hero{background:var(--accent);color:#fff;border-radius:22px;padding:22px 20px 18px;margin:0 0 14px;box-shadow:var(--shadow)}
+.hero-l{display:block;color:#d6ebec;font-size:14px;font-weight:600;margin-bottom:4px}
+.hero-n{font-size:52px;line-height:58px;font-weight:800;letter-spacing:-.02em;display:block;font-variant-numeric:tabular-nums;text-align:right}
+.hero-n.neg{color:#ffc9c3}
+.bar{height:10px;border-radius:5px;background:rgba(255,255,255,.28);overflow:hidden;margin:14px 0 16px}
+.bar i{display:block;height:100%;background:#fff;border-radius:5px}
+.bar i.over{background:#ffc9c3}
+.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;border-top:1px solid rgba(255,255,255,.25);padding-top:14px}
+.mini div{display:flex;flex-direction:column;gap:2px}
+.mini span{color:#d6ebec;font-size:12.5px;font-weight:600}
+.mini strong{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
+.tabs{display:flex;gap:2px;padding:4px;background:#dde3e7;border-radius:14px;margin:0 0 14px}
+.tabs button{
+  flex:1;min-height:46px;border:0;border-radius:11px;background:transparent;font:inherit;font-size:14px;
+  font-weight:700;color:var(--ink2);cursor:pointer;padding:0 2px;
+}
+.tabs button.on{background:var(--page);color:var(--accent);box-shadow:0 1px 3px rgba(22,34,43,.18)}
+.tabs button:focus-visible{outline:2px solid var(--accent)}
+.callout{border-radius:16px;padding:14px 16px;margin:0 0 14px;background:var(--accentsoft);color:var(--accent2);font-size:14px;border-inline-start:5px solid var(--accent)}
+.callout strong{display:block;margin-bottom:3px;font-size:15px;font-weight:800}
+.callout.bad{background:var(--redsoft);color:#7a1a14;border-inline-start-color:var(--red)}
+.callout.bad strong{color:var(--red)}
+.callout.ok{background:var(--accentsoft)}
+.callout p{margin:0;color:var(--ink)}
+.callout .btn{margin-top:10px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 18px;
+  border-radius:12px;border:1.5px solid var(--hair2);background:var(--white);color:var(--ink);
+  font:inherit;font-size:15px;font-weight:700;cursor:pointer;
+}
+.btn.sm{min-height:42px;padding:0 14px;font-size:14px;border-radius:11px}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.primary:active{background:var(--accent2)}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--accent)}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.nav{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;margin-bottom:16px;text-align:center;background:var(--raised);border-radius:14px;padding:4px}
+.nav strong{font-size:16px;font-weight:800}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.kpi{display:flex;flex-direction:column;gap:2px;padding:14px;background:var(--raised);border-radius:14px}
+.kpi span{color:var(--ink2);font-size:13px;font-weight:600}
+.kpi strong{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+.rows{margin:0;padding:0;list-style:none}
+.rows li{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--hair)}
+.rows li:last-child{border-bottom:0}
+.rows .nm{min-width:0;font-size:15px;font-weight:600}
+.rows .dt{display:block;color:var(--ink3);font-size:12.5px;font-weight:500;line-height:1.5}
+.rows .vl{font-size:17px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums;text-align:end;min-width:64px}
+.rows li.total{border-top:2px solid var(--ink);border-bottom:0;margin-top:2px}
+.rows li.total .nm{font-weight:800}
+.rows li.total .vl{color:var(--accent);font-size:19px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) 104px auto;gap:8px;align-items:center;margin-bottom:10px}
+.item input{
+  width:100%;min-width:0;font:inherit;font-size:16px;font-weight:600;color:var(--ink);min-height:48px;
+  padding:6px 12px;border:1.5px solid var(--hair2);border-radius:12px;background:var(--white);
+  font-variant-numeric:tabular-nums;
+}
+.item input:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px rgba(13,92,99,.18)}
+.item .del{min-height:42px;padding:0 10px;color:var(--red)}
+.debt-meta{grid-column:1/-1;display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:-2px 0 6px;font-size:13px;color:var(--ink2)}
+.debt-meta input{width:120px}
+.sub2{font-weight:800;font-size:14px;margin:18px 0 8px;color:var(--accent)}
+textarea{width:100%;min-height:84px;font:inherit;font-size:13px;padding:12px;border:1.5px solid var(--hair2);border-radius:12px;background:var(--raised);color:var(--ink);margin-top:10px}
+textarea:focus{outline:0;border-color:var(--accent)}
+.foot{margin-top:14px;color:var(--ink3);font-size:12.5px;line-height:1.65}
+.block{padding:32px 20px;text-align:center;background:var(--page);border-radius:18px;box-shadow:var(--shadow)}
+.block h1{font-size:20px;margin-bottom:10px}
+.block p{color:var(--ink2);font-size:14.5px;margin:0 0 8px}
+.lock{max-width:380px;margin:12vh auto 0;padding:32px 22px 26px;background:var(--page);border-radius:24px;box-shadow:var(--shadow);border-top:6px solid var(--accent)}
+.lock h1{font-size:22px;text-align:center;margin-bottom:6px}
+.lock .field{margin-bottom:12px}
+.lock .field input{font-size:24px;letter-spacing:.35em;text-align:center;min-height:58px}
+.lock .acts{display:flex;gap:8px;margin-top:16px}
+.lock .acts .btn{flex:1}
+.err{color:var(--red);font-size:13.5px;font-weight:700;margin:6px 0 0;min-height:20px}
+.warn{background:var(--redsoft);color:#7a1a14;border-radius:12px;padding:12px 14px;font-size:13.5px;margin:10px 0 0}
+.hr{height:1px;background:var(--hair);margin:14px 0}
+</style>
+</head>
+<body>
+<div class="wrap"><div id="app" class="card"><div class="block"><p>بحمّل…</p></div></div></div>
+<script>
+(function () {
+'use strict';
+
+/* ---------- constants ---------- */
+var CATS = ['حلويات', 'أخرى', 'أكل', 'بن', 'سجاير'];
+var MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+var KEY = 'masareef.v2';
+var KEEP_MONTHS_WITH_DAYS = 3;
+
+/* ---------- helpers ---------- */
+function pad(n) { return String(n).length < 2 ? '0' + n : String(n); }
+function monthKey(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1); }
+function monthStart(key) { var p = key.split('-'); return new Date(Number(p[0]), Number(p[1]) - 1, 1); }
+function daysInKey(key) { var d = monthStart(key); return new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate(); }
+function monthLabel(key) { var p = key.split('-'); return MONTHS[Number(p[1]) - 1] + ' ' + p[0]; }
+function addMonth(key) { var d = monthStart(key); d.setMonth(d.getMonth() + 1, 1); return monthKey(d); }
+function fmt(n) { if (n === null || n === undefined || isNaN(n)) n = 0; return Math.round(n).toLocaleString('en-US'); }
+function sumRow(r) { var t = 0; for (var i = 0; i < 5; i++) t += (r && r[i]) ? r[i] : 0; return t; }
+function emptyRow() { return [null, null, null, null, null]; }
+function dayName(key, i) {
+  var d = monthStart(key); d.setDate(d.getDate() + i);
+  try { return d.toLocaleDateString('ar-EG-u-nu-latn', { weekday: 'long', day: 'numeric', month: 'long' }); }
+  catch (e) { return (i + 1) + ' ' + monthLabel(key); }
+}
+function num(v) { var t = String(v).replace(/[^\d.]/g, ''); return t === '' ? null : Number(t); }
+function hashPin(p) {
+  var h = 2166136261;
+  var s = 'masareef-salt-' + p;
+  for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return String(h >>> 0);
+}
+
+/* ---------- seed: blank month (this file is public: no personal figures in it) ---------- */
+var N = null;
+var SEED_ITEMS = [
+  { name: 'نجلاء' }, { name: 'جمعية' }, { name: 'فجائية' }, { name: 'فسحة البنات' },
+  { name: 'طالعة أولى' }, { name: 'عناية شخصية' }, { name: 'شحن موبايل' }, { name: 'حلاق' },
+  { name: 'فيزا' }, { name: 'أدوية' },
+  { name: 'عمتي', debt: true }, { name: 'الموبايل', debt: true }, { name: 'الاء', debt: true }
+];
+
+function carryItems(items) {
+  return (items || []).map(function (i) {
+    if (i.debt) {
+      return {
+        name: i.name, debt: true, owed: i.owed || 0,
+        before: (i.before || 0) + (i.amount || 0), amount: null
+      };
+    }
+    return { name: i.name, amount: null };
+  });
+}
+
+function newMonth(prev) {
+  return {
+    income: prev ? (prev.income || 0) : 0,
+    items: carryItems(prev ? prev.items : []),
+    days: [],
+    archived: false
+  };
+}
+
+function seedState() {
+  var now = new Date();
+  var tk = monthKey(now);
+  var st = {
+    v: 2, pin: null, cur: tk, paused: false, notice: null,
+    legacy: [],
+    months: {}
+  };
+  st.months[tk] = {
+    income: 0,
+    items: SEED_ITEMS.map(function (i) { var c = {}; for (var k in i) c[k] = i[k]; return c; }),
+    days: [],
+    archived: false
+  };
+  st.cur = tk;
+  return st;
+}
+
+/* ---------- validation / storage ---------- */
+function validState(x) {
+  if (!x || typeof x !== 'object') return false;
+  if (typeof x.cur !== 'string' || !/^\d{4}-\d{2}$/.test(x.cur)) return false;
+  if (!x.months || typeof x.months !== 'object') return false;
+  var keys = Object.keys(x.months);
+  if (!keys.length) return false;
+  for (var i = 0; i < keys.length; i++) {
+    var m = x.months[keys[i]];
+    if (!m || typeof m !== 'object') return false;
+    if (!Array.isArray(m.days)) return false;
+    if (m.items !== undefined && !Array.isArray(m.items)) return false;
+  }
+  return true;
+}
+
+var storageOK = true;
+try {
+  var probe = '__masareef_probe__';
+  window.localStorage.setItem(probe, '1');
+  if (window.localStorage.getItem(probe) !== '1') storageOK = false;
+  window.localStorage.removeItem(probe);
+} catch (e) { storageOK = false; }
+
+function readRaw() {
+  try { return window.localStorage.getItem(KEY); } catch (e) { return null; }
+}
+function writeRaw(txt) {
+  try { window.localStorage.setItem(KEY, txt); return true; }
+  catch (e) { storageOK = false; return false; }
+}
+
+/* ---------- month rollover ---------- */
+function archiveMonth(m, closedAt) {
+  var t = 0;
+  for (var i = 0; i < m.days.length; i++) t += sumRow(m.days[i]);
+  m.total = t;
+  m.archived = true;
+  m.closedAt = closedAt;
+  return t;
+}
+
+function pruneOldDays(st) {
+  var keys = Object.keys(st.months).filter(function (k) { return k !== st.cur; }).sort();
+  var keep = keys.slice(Math.max(0, keys.length - KEEP_MONTHS_WITH_DAYS));
+  keys.forEach(function (k) {
+    if (keep.indexOf(k) < 0 && st.months[k].days && st.months[k].days.length) {
+      if (st.months[k].total === undefined) archiveMonth(st.months[k], '');
+      st.months[k].days = [];
+    }
+  });
+}
+
+function rollover(st, now) {
+  if (st.paused) return false;
+  var tk = monthKey(now);
+  if (st.cur >= tk) return false;
+  var from = st.cur;
+  var guard = 0;
+  while (st.cur < tk && guard++ < 240) {
+    var cur = st.months[st.cur];
+    if (cur) archiveMonth(cur, addMonth(st.cur) + '-01');
+    var next = addMonth(st.cur);
+    if (!st.months[next]) st.months[next] = newMonth(cur || null);
+    st.cur = next;
+    st.months[next].archived = false;
+  }
+  pruneOldDays(st);
+  st.notice = { from: from, to: st.cur, total: (st.months[from] && st.months[from].total) || 0 };
+  return true;
+}
+
+/* ---------- computed numbers ---------- */
+function calc(st) {
+  var m = st.months[st.cur];
+  var total = daysInKey(st.cur);
+  var rows = [], i;
+  for (i = 0; i < total; i++) rows.push(m.days[i] ? m.days[i].slice() : emptyRow());
+  var totals = rows.map(sumRow);
+  var items = m.items || [];
+  var commit = 0, debtSum = 0, debtsLeft = 0;
+  items.forEach(function (it) {
+    commit += (it.amount || 0);
+    if (it.debt) {
+      debtSum += (it.amount || 0);
+      debtsLeft += Math.max(0, (it.owed || 0) - (it.before || 0) - (it.amount || 0));
+    }
+  });
+  var income = m.income || 0;
+  var avail = income - commit;
+  var spent = 0;
+  totals.forEach(function (t) { spent += t; });
+  var lastLogged = 0;
+  totals.forEach(function (t, k) { if (t > 0) lastLogged = k + 1; });
+  var left = avail - spent;
+  var planned = total ? avail / total : 0;
+  var actualDaily = lastLogged ? spent / lastLogged : 0;
+  var daysLeft = total - lastLogged;
+  var needed = daysLeft > 0 ? left / daysLeft : 0;
+  var projected = lastLogged ? actualDaily * total : 0;
+  var catTotals = CATS.map(function (_, c) {
+    var s = 0; rows.forEach(function (r) { s += (r[c] || 0); }); return s;
+  });
+  return {
+    m: m, total: total, rows: rows, totals: totals, items: items,
+    commit: commit, debtSum: debtSum, debtsLeft: debtsLeft, income: income,
+    avail: avail, spent: spent, lastLogged: lastLogged, left: left, planned: planned,
+    actualDaily: actualDaily, daysLeft: daysLeft, needed: needed, projected: projected,
+    catTotals: catTotals
+  };
+}
+
+function debtLeftOf(i) { return Math.max(0, (i.owed || 0) - (i.before || 0) - (i.amount || 0)); }
+
+/* ---------- app state ---------- */
+var app = document.getElementById('app');
+var st = null;
+var tab = 'today';
+var sel = null;
+var unlocked = false;
+var pinStage = null;      /* null | 'set' | 'change' */
+var pinMsg = '';
+var restoreMsg = '';
+var restoreText = '';
+var openMonth = null;
+var saveNote = '';
+
+function esc(s) {
+  return String(s === null || s === undefined ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+function persist() {
+  if (!storageOK) return false;
+  var ok = writeRaw(JSON.stringify(st));
+  saveNote = ok ? 'محفوظ على الموبايل' : 'مش قادر يحفظ!';
+  return ok;
+}
+
+function idxFor(c) {
+  if (sel === null || sel === undefined) {
+    var now = new Date();
+    if (st.cur === monthKey(now)) sel = Math.min(now.getDate() - 1, c.total - 1);
+    else sel = Math.max(0, (c.lastLogged || 1) - 1);
+  }
+  if (sel < 0) sel = 0;
+  if (sel > c.total - 1) sel = c.total - 1;
+  return sel;
+}
+
+/* ---------- render: blocked / lock screens ---------- */
+function renderBlocked() {
+  app.innerHTML =
+    '<div class="block">' +
+    '<h1>الصفحة مش قادرة تحفظ</h1>' +
+    '<p>المتصفح ده مش بيسمح للصفحة تخزن بيانات على الجهاز (وضع التصفح المتخفي، أو إن التخزين مقفول في إعدادات المتصفح).</p>' +
+    '<p>عشان أرقامك متضيعش، الصفحة مش هتقبل أي تسجيل دلوقتي.</p>' +
+    '<p><strong>افتحها من متصفح عادي (Chrome أو Safari) مش من وضع التصفح المتخفي.</strong></p>' +
+    '</div>';
+}
+
+function lockHead(title, intro) {
+  return '<div class="lock"><h1>' + esc(title) + '</h1>' +
+    (intro ? '<p class="note" style="text-align:center;margin:0 0 14px">' + esc(intro) + '</p>' : '');
+}
+
+function renderPinSet(isChange) {
+  var h = lockHead(isChange ? 'غيّر الرقم السري' : 'اختار رقم سري', 'رقم من ٤ أرقام أو أكتر، هتكتبه كل ما تفتح الصفحة.');
+  h += '<label class="field"><span>الرقم السري</span><input id="pin1" type="password" inputmode="numeric" autocomplete="off" dir="ltr"></label>';
+  h += '<label class="field"><span>اكتبه تاني</span><input id="pin2" type="password" inputmode="numeric" autocomplete="off" dir="ltr"></label>';
+  h += '<p class="err" id="pin-msg">' + esc(pinMsg) + '</p>';
+  h += '<div class="acts">';
+  h += '<button class="btn primary" data-act="save-pin">احفظ القفل</button>';
+  if (isChange) h += '<button class="btn ghost" data-act="cancel-pin">إلغاء</button>';
+  else h += '<button class="btn ghost" data-act="skip-pin">مش دلوقتي</button>';
+  h += '</div>';
+  h += '<p class="foot">القفل بيمنع حد يشوف الصفحة على موبايلك لو سبتها مفتوحة. مش حماية قوية لو حد عنده الجهاز نفسه.</p></div>';
+  app.innerHTML = h;
+}
+
+function renderPinEnter() {
+  var h = lockHead('اكتب الرقم السري', '');
+  h += '<label class="field"><span>الرقم السري</span><input id="pin1" type="password" inputmode="numeric" autocomplete="off" dir="ltr"></label>';
+  h += '<p class="err" id="pin-msg">' + esc(pinMsg) + '</p>';
+  h += '<div class="acts"><button class="btn primary" data-act="enter-pin">افتح</button></div></div>';
+  app.innerHTML = h;
+  var el = document.getElementById('pin1');
+  if (el) { el.focus(); el.addEventListener('keydown', function (e) { if (e.key === 'Enter') tryEnter(); }); }
+}
+
+/* ---------- render: main ---------- */
+function hero(c) {
+  var pct = c.avail > 0 ? Math.min(100, (c.spent / c.avail) * 100) : 0;
+  var over = c.lastLogged > 0 && c.actualDaily > c.planned;
+  return '<div class="hero">' +
+    '<span class="hero-l">الباقي من المتاح (' + fmt(c.avail) + ')</span>' +
+    '<strong class="hero-n' + (c.left < 0 ? ' neg' : '') + '" id="hero-left" dir="ltr">' + fmt(c.left) + '</strong>' +
+    '<div class="bar" role="img" aria-label="صرفت ' + fmt(c.spent) + ' من ' + fmt(c.avail) + '"><i id="hero-bar" class="' + (over ? 'over' : '') + '" style="width:' + pct + '%"></i></div>' +
+    '<div class="mini">' +
+    '<div><span>مخطط يوميًا</span><strong id="mini-planned" dir="ltr">' + fmt(c.planned) + '</strong></div>' +
+    '<div><span>فعلي يوميًا</span><strong id="mini-actual" dir="ltr">' + fmt(c.actualDaily) + '</strong></div>' +
+    '<div><span>مطلوب يوميًا</span><strong id="mini-needed" dir="ltr">' + fmt(c.needed) + '</strong></div>' +
+    '</div></div>';
+}
+
+function alertFor(c) {
+  if (c.lastLogged === 0) {
+    return '<div class="callout ok"><strong>ابدأ التسجيل</strong><p>المتاح ' + fmt(c.avail) + ' جنيه للشهر، يعني ' + fmt(c.planned) + ' في اليوم.</p></div>';
+  }
+  if (c.actualDaily > c.planned) {
+    return '<div class="callout bad"><strong>بتصرف أسرع من المخطط</strong><p>الباقي ' + fmt(c.left) + ' جنيه لـ ' + c.daysLeft + ' يوم، حوالي ' + fmt(c.needed) + ' في اليوم.</p></div>';
+  }
+  return '<div class="callout ok"><strong>ماشي ضمن المخطط</strong><p>الباقي ' + fmt(c.left) + ' جنيه.</p></div>';
+}
+
+function banner() {
+  var h = '';
+  if (st.notice) {
+    if (st.notice.broken) {
+      h += '<div class="callout bad"><strong>النسخة المحفوظة كانت مش سليمة</strong><p>بدأت من بيانات نوفمبر المحفوظة في الصفحة. النسخة القديمة محفوظة على الجهاز باسم احتياطي.</p><button class="btn ghost sm" data-act="dismiss-notice" style="margin-top:6px">تمام</button></div>';
+    } else {
+      h += '<div class="callout ok"><strong>بدأ شهر ' + esc(monthLabel(st.notice.to)) + '</strong><p>اتأرشف ' + esc(monthLabel(st.notice.from)) + ' بمجموع ' + fmt(st.notice.total) + ' جنيه. لو حصل غلط تقدر ترجع من الإعدادات.</p><button class="btn ghost sm" data-act="dismiss-notice" style="margin-top:6px">تمام</button></div>';
+    }
+  }
+  if (st.paused) {
+    h += '<div class="callout bad"><strong>انت فاتح ' + esc(monthLabel(st.cur)) + ' للتعديل</strong><p>الشهر ده خلص، والشهر الحالي مش مفتوح. لما تخلص اضغط الزرار.</p><button class="btn sm" data-act="back-current" style="margin-top:8px">ارجع للشهر الحالي</button></div>';
+  }
+  return h;
+}
+
+function todayTab(c) {
+  var i = idxFor(c);
+  var row = c.rows[i];
+  var h = '<div id="alert-box">' + alertFor(c) + '</div>';
+  h += '<div class="group"><h2>تسجيل اليوم</h2>';
+  h += '<div class="nav"><button class="btn ghost sm" data-act="prev">السابق</button><strong>' + esc(dayName(st.cur, i)) + '</strong><button class="btn ghost sm" data-act="next">التالي</button></div>';
+  h += '<div class="grid2">';
+  CATS.forEach(function (cat, k) {
+    h += '<label class="field"><span>' + esc(cat) + '</span><input data-cell="' + k + '" type="text" inputmode="decimal" dir="ltr" placeholder="0" value="' + (row[k] === null || row[k] === undefined ? '' : row[k]) + '"></label>';
+  });
+  h += '</div>';
+  h += '<p class="sum"><span>مجموع اليوم</span><strong id="day-sum" dir="ltr">' + fmt(c.totals[i]) + '</strong></p>';
+  h += '<p class="status' + (storageOK ? '' : ' bad') + '" id="save-status">' + esc(storageOK ? (saveNote || 'محفوظ على الموبايل') : 'مش بيتحفظ!') + '</p>';
+  h += '</div>';
+
+  h += '<div class="group"><h2>الحساب</h2>';
+  h += '<p class="note">الدخل والالتزامات بتكتبهم في تاب "الالتزامات". المتاح (' + fmt(c.avail) + ') ÷ ' + c.total + ' يوم = ' + fmt(c.planned) + ' في اليوم.</p>';
+  h += '<button class="btn ghost sm" data-act="tab" data-tab="money" style="margin-top:8px">روح للالتزامات</button>';
+  h += '<div class="kpis">';
+  h += '<div class="kpi"><span>المصروف حتى الآن</span><strong id="kpi-spent" dir="ltr">' + fmt(c.spent) + '</strong></div>';
+  h += '<div class="kpi"><span>المتوقع آخر الشهر</span><strong id="kpi-proj" dir="ltr">' + fmt(c.projected) + '</strong></div>';
+  h += '<div class="kpi"><span>الالتزامات</span><strong id="kpi-commit" dir="ltr">' + fmt(c.commit) + '</strong></div>';
+  h += '</div>';
+  h += '<p class="note">محسوبة لحد يوم ' + c.lastLogged + ' من ' + c.total + '. الباقي = الدخل ناقص الالتزامات ناقص المصروف.</p>';
+  h += '</div>';
+
+  h += '<div class="group"><h2>حسب الفئة</h2><ul class="rows">';
+  CATS.forEach(function (cat, k) {
+    h += '<li><span class="nm">' + esc(cat) + '</span><span class="vl" id="cat-' + k + '" dir="ltr">' + fmt(c.catTotals[k]) + '</span></li>';
+  });
+  h += '<li class="total"><span class="nm">الإجمالي</span><span class="vl" id="cat-total" dir="ltr">' + fmt(c.spent) + '</span></li>';
+  h += '</ul></div>';
+  return h;
+}
+
+function daysTab(c) {
+  var h = '<div class="group"><h2>أيام ' + esc(monthLabel(st.cur)) + '</h2><ul class="rows">';
+  c.rows.forEach(function (r, i) {
+    var t = c.totals[i];
+    var detail = t > 0 ? CATS.map(function (cat, k) { return r[k] ? cat + ' ' + r[k] : ''; }).filter(Boolean).join('، ') : 'لسه';
+    h += '<li><span class="nm">' + esc(dayName(st.cur, i)) + '<span class="dt">' + esc(detail) + '</span></span>' +
+      '<span class="vl" dir="ltr">' + (t > 0 ? fmt(t) : '') + '</span></li>';
+  });
+  h += '</ul><p class="note">عدّل أي يوم من "النهارده" بزرار السابق والتالي.</p></div>';
+
+  h += '<div class="group"><h2>الشهور اللي فاتت</h2><ul class="rows">';
+  var past = Object.keys(st.months).filter(function (k) { return k !== st.cur; }).sort().reverse();
+  past.forEach(function (k) {
+    var m = st.months[k];
+    var tot = m.total;
+    if (tot === undefined) { tot = 0; for (var i = 0; i < m.days.length; i++) tot += sumRow(m.days[i]); }
+    h += '<li><span class="nm">' + esc(monthLabel(k)) + (m.days && m.days.length ? '<span class="dt">' + m.days.length + ' يوم مسجل</span>' : '') + '</span>' +
+      '<span class="vl" dir="ltr">' + fmt(tot) + '</span></li>';
+  });
+  (st.legacy || []).forEach(function (l) {
+    h += '<li><span class="nm">' + esc(l.label) + '</span><span class="vl" dir="ltr">' + fmt(l.total) + '</span></li>';
+  });
+  h += '</ul></div>';
+  return h;
+}
+
+function itemRow(it, k, isDebt) {
+  var h = '<div class="item">';
+  h += '<input data-item="' + k + '" data-field="name" aria-label="اسم البند" value="' + esc(it.name) + '">';
+  h += '<input data-item="' + k + '" data-field="amount" aria-label="مبلغ ' + esc(it.name) + '" type="text" inputmode="decimal" dir="ltr" placeholder="0" value="' + (it.amount === null || it.amount === undefined ? '' : it.amount) + '">';
+  h += '<button class="btn ghost sm del" data-act="del-item" data-i="' + k + '">شيل</button>';
+  if (isDebt) {
+    h += '<div class="debt-meta"><span>أصل الدين</span><input data-item="' + k + '" data-field="owed" type="text" inputmode="decimal" dir="ltr" placeholder="0" value="' + (it.owed === null || it.owed === undefined ? '' : it.owed) + '">' +
+      '<span>اتسدد قبل كده ' + fmt(it.before || 0) + '، الباقي <strong id="debt-left-' + k + '" dir="ltr">' + fmt(debtLeftOf(it)) + '</strong></span></div>';
+  }
+  h += '</div>';
+  return h;
+}
+
+function moneyTab(c) {
+  var h = '<div class="group"><h2>الميزانية</h2>';
+  h += '<label class="field"><span>الدخل الشهري</span><input id="income" type="text" inputmode="decimal" dir="ltr" placeholder="0" value="' + (c.income || '') + '"></label>';
+  h += '<ul class="rows" style="margin-top:10px">';
+  h += '<li><span class="nm">إجمالي الالتزامات + الأقساط (من تحت)</span><span class="vl" id="commit-total" dir="ltr">- ' + fmt(c.commit) + '</span></li>';
+  h += '<li class="total"><span class="nm">المتاح للشهر</span><span class="vl" id="avail-val" dir="ltr">' + fmt(c.avail) + '</span></li>';
+  h += '<li><span class="nm">المتاح ÷ ' + c.total + ' يوم = المصروف اليومي المخطط</span><span class="vl" id="planned-val" dir="ltr">' + fmt(c.planned) + '</span></li>';
+  h += '</ul>';
+  h += '<p class="note">المتاح بيتقسم على الأيام بس، مش على الفئات. الفئات بتسجلها كل يوم في "النهارده" وتتجمع في "حسب الفئة".</p>';
+  h += '</div>';
+
+  h += '<div class="group"><h2>التزامات الشهر</h2>';
+  h += '<p class="note">بتكتبها بإيدك كل شهر، وفيها قسط الدين لو هتسدد. اللي بتكتبه بس هو اللي بيتخصم من الدخل.</p>';
+  h += '<p class="sub2">الالتزامات</p>';
+  c.items.forEach(function (it, k) { if (!it.debt) h += itemRow(it, k, false); });
+  h += '<button class="btn ghost sm" data-act="add-item" data-debt="0">ضيف بند</button>';
+  h += '<p class="sub2">الديون</p>';
+  c.items.forEach(function (it, k) { if (it.debt) h += itemRow(it, k, true); });
+  h += '<button class="btn ghost sm" data-act="add-item" data-debt="1">ضيف دين</button>';
+  h += '<p class="sum"><span>إجمالي التزامات الشهر (شامل أقساط الديون)</span><strong id="commit-sum" dir="ltr">' + fmt(c.commit) + '</strong></p>';
+  h += '<button class="btn ghost sm" data-act="clear-amounts" style="margin-top:10px">صفّر كل المبالغ (الالتزامات والأقساط)</button>';
+  h += '</div>';
+
+  h += '<div class="group"><h2>الديون: كام فاضل</h2><ul class="rows">';
+  c.items.forEach(function (it, k) {
+    if (!it.debt) return;
+    h += '<li><span class="nm">' + esc(it.name) + '<span class="dt">الأصل ' + fmt(it.owed || 0) + '، اتسدد ' + fmt((it.before || 0) + (it.amount || 0)) + '</span></span><span class="vl" dir="ltr">' + fmt(debtLeftOf(it)) + '</span></li>';
+  });
+  h += '<li class="total"><span class="nm">إجمالي المتبقي من الديون</span><span class="vl" id="debts-left" dir="ltr">' + fmt(c.debtsLeft) + '</span></li>';
+  h += '</ul><p class="note">ده للعلم بس. بيتخصم من الدخل فقط اللي بتكتبه قدام كل بند فوق.</p></div>';
+  return h;
+}
+
+function settingsTab(c) {
+  var h = '';
+  h += '<div class="group"><h2>القفل</h2>';
+  h += '<p class="note">' + (st.pin ? 'القفل شغال. هيطلب الرقم السري كل ما تفتح الصفحة.' : 'مفيش قفل دلوقتي.') + '</p>';
+  h += '<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">';
+  h += '<button class="btn sm" data-act="change-pin">' + (st.pin ? 'غيّر الرقم السري' : 'حط رقم سري') + '</button>';
+  if (st.pin) h += '<button class="btn ghost sm" data-act="remove-pin">شيل القفل</button>';
+  h += '</div></div>';
+
+  h += '<div class="group"><h2>الشهور</h2><ul class="rows">';
+  var keys = Object.keys(st.months).sort().reverse();
+  keys.forEach(function (k) {
+    var m = st.months[k];
+    var tot = m.total;
+    if (tot === undefined) { tot = 0; for (var i = 0; i < m.days.length; i++) tot += sumRow(m.days[i]); }
+    var isCur = k === st.cur;
+    h += '<li><span class="nm">' + esc(monthLabel(k)) + (isCur ? ' <span class="dt">الشهر المفتوح</span>' : (m.days && m.days.length ? '<span class="dt">محفوظ بأيامه</span>' : '<span class="dt">المجموع بس</span>')) + '</span>' +
+      '<span class="vl" dir="ltr">' + fmt(tot) + '</span></li>';
+    if (!isCur && m.days && m.days.length) {
+      h += '<li style="border:0;padding-top:0"><button class="btn ghost sm" data-act="open-month" data-k="' + k + '">افتحه للتعديل</button></li>';
+    }
+  });
+  h += '</ul>';
+  if (st.paused) h += '<button class="btn sm" data-act="back-current" style="margin-top:10px">ارجع للشهر الحالي</button>';
+  h += '<p class="note">الصفحة بتفتح الشهر الجديد لوحدها أول ما الشهر يخلص، وبتسيب أيام آخر ٣ شهور محفوظة.</p></div>';
+
+  h += '<div class="group"><h2>التخزين</h2>';
+  h += '<p class="note">' + (storageOK ? 'البيانات متخزنة على الموبايل ده في المتصفح، وبتفضل موجودة لو قفلت الصفحة أو قفلت الموبايل. مفيش سيرفر ولا حساب.' : 'المتصفح مش بيسمح بالحفظ دلوقتي.') + '</p>';
+  h += '</div>';
+
+  h += '<div class="group"><h2>نسخة احتياطية</h2>';
+  h += '<p class="note">انسخ نسخة من وقت للتاني واحفظها في ملاحظاتك، وارجعها لو غيّرت موبايل أو المتصفح.</p>';
+  h += '<textarea id="backup-text" readonly dir="ltr" style="min-height:70px;font-size:11px">' + esc(JSON.stringify(st)) + '</textarea>';
+  h += '<button class="btn sm" data-act="copy-backup" style="margin-top:8px">انسخ النسخة الاحتياطية</button>';
+  h += '<textarea id="restore-text" dir="ltr" placeholder="الصق النسخة هنا للاسترجاع">' + esc(restoreText) + '</textarea>';
+  h += '<div style="display:flex;gap:8px;margin-top:8px;align-items:center"><button class="btn sm" data-act="restore">استرجع</button><span class="status" id="restore-msg">' + esc(restoreMsg) + '</span></div>';
+  h += '</div>';
+  h += '<p class="foot">النسخة المحفوظة على المتصفح بس. متفتحش الصفحة من وضع التصفح المتخفي وإلا مش هتحفظ.</p>';
+  return h;
+}
+
+function renderApp() {
+  var c = calc(st);
+  var h = '<h1>مصاريف ' + esc(monthLabel(st.cur)) + '</h1>';
+  h += '<p class="sub">' + (st.paused ? 'شهر مؤرشف مفتوح للتعديل' : 'تسجيل يومي') + '</p>';
+  h += banner();
+  h += hero(c);
+  h += '<div class="tabs" role="tablist">';
+  [['today', 'النهارده'], ['days', 'الأيام'], ['money', 'الالتزامات'], ['more', 'الإعدادات']].forEach(function (t) {
+    h += '<button role="tab" aria-selected="' + (tab === t[0]) + '" class="' + (tab === t[0] ? 'on' : '') + '" data-act="tab" data-tab="' + t[0] + '">' + t[1] + '</button>';
+  });
+  h += '</div>';
+  if (tab === 'today') h += todayTab(c);
+  else if (tab === 'days') h += daysTab(c);
+  else if (tab === 'money') h += moneyTab(c);
+  else h += settingsTab(c);
+  app.innerHTML = h;
+}
+
+/* ---------- live number refresh (no re-render, keeps focus) ---------- */
+function setText(id, txt) { var el = document.getElementById(id); if (el) el.textContent = txt; }
+
+function refresh() {
+  var c = calc(st);
+  setText('hero-left', fmt(c.left));
+  var hl = document.getElementById('hero-left');
+  if (hl) { if (c.left < 0) hl.classList.add('neg'); else hl.classList.remove('neg'); }
+  var bar = document.getElementById('hero-bar');
+  if (bar) {
+    bar.style.width = (c.avail > 0 ? Math.min(100, (c.spent / c.avail) * 100) : 0) + '%';
+    if (c.lastLogged > 0 && c.actualDaily > c.planned) bar.classList.add('over'); else bar.classList.remove('over');
+  }
+  setText('mini-planned', fmt(c.planned));
+  setText('mini-actual', fmt(c.actualDaily));
+  setText('mini-needed', fmt(c.needed));
+  setText('kpi-spent', fmt(c.spent));
+  setText('kpi-proj', fmt(c.projected));
+  setText('kpi-commit', fmt(c.commit));
+  c.catTotals.forEach(function (v, k) { setText('cat-' + k, fmt(v)); });
+  setText('cat-total', fmt(c.spent));
+  setText('commit-total', '- ' + fmt(c.commit));
+  setText('avail-val', fmt(c.avail));
+  setText('planned-val', fmt(c.planned));
+  setText('commit-sum', fmt(c.commit));
+  setText('debts-left', fmt(c.debtsLeft));
+  c.items.forEach(function (it, k) { if (it.debt) setText('debt-left-' + k, fmt(debtLeftOf(it))); });
+  var i = idxFor(c);
+  setText('day-sum', fmt(c.totals[i]));
+  var ab = document.getElementById('alert-box');
+  if (ab) ab.innerHTML = alertFor(c);
+  setText('save-status', storageOK ? (saveNote || 'محفوظ على الموبايل') : 'مش بيتحفظ!');
+}
+
+/* ---------- actions ---------- */
+function tryEnter() {
+  var el = document.getElementById('pin1');
+  var p = el ? el.value.replace(/\D/g, '') : '';
+  if (!st.pin) { unlocked = true; render(); return; }
+  if (hashPin(p) === st.pin) { unlocked = true; pinMsg = ''; render(); }
+  else { pinMsg = 'الرقم غلط، جرّب تاني.'; render(); }
+}
+
+function savePin() {
+  var a = document.getElementById('pin1');
+  var b = document.getElementById('pin2');
+  var p1 = a ? a.value.replace(/\D/g, '') : '';
+  var p2 = b ? b.value.replace(/\D/g, '') : '';
+  if (p1.length < 4) { pinMsg = 'الرقم لازم ٤ أرقام على الأقل.'; render(); return; }
+  if (p1 !== p2) { pinMsg = 'الرقمين مش زي بعض.'; render(); return; }
+  st.pin = hashPin(p1);
+  st.pinSkipped = false;
+  unlocked = true;
+  pinStage = null;
+  pinMsg = '';
+  persist();
+  render();
+}
+
+function copyBackup() {
+  var ta = document.getElementById('backup-text');
+  if (!ta) return;
+  ta.focus();
+  ta.select();
+  var done = false;
+  try { done = document.execCommand('copy'); } catch (e) { done = false; }
+  if (!done && navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(ta.value).then(function () { restoreMsg = 'اتنسخت.'; render(); },
+      function () { restoreMsg = 'حدد النص وانسخه بإيدك.'; render(); });
+    return;
+  }
+  restoreMsg = done ? 'اتنسخت.' : 'حدد النص وانسخه بإيدك.';
+  render();
+}
+
+function doRestore() {
+  var ta = document.getElementById('restore-text');
+  var txt = ta ? ta.value : restoreText;
+  var parsed = null;
+  try { parsed = JSON.parse(txt); } catch (e) { parsed = null; }
+  if (!parsed || !validState(parsed)) {
+    restoreMsg = 'النص مش نسخة صحيحة. انسخها كاملة من النسخة الاحتياطية.';
+    restoreText = txt;
+    render();
+    return;
+  }
+  st = parsed;
+  if (!st.months[st.cur]) st.cur = Object.keys(st.months).sort().pop();
+  st.paused = false;
+  st.notice = null;
+  rollover(st, new Date());
+  sel = null;
+  restoreText = '';
+  restoreMsg = 'تم الاسترجاع.';
+  persist();
+  render();
+}
+
+app.addEventListener('click', function (e) {
+  var b = e.target.closest ? e.target.closest('[data-act]') : null;
+  if (!b) return;
+  var act = b.getAttribute('data-act');
+  var m = st.months[st.cur];
+  if (act === 'tab') { tab = b.getAttribute('data-tab'); render(); return; }
+  if (act === 'prev') { var c1 = calc(st); sel = Math.max(0, idxFor(c1) - 1); render(); return; }
+  if (act === 'next') { var c2 = calc(st); sel = Math.min(c2.total - 1, idxFor(c2) + 1); render(); return; }
+  if (act === 'add-item') {
+    var debt = b.getAttribute('data-debt') === '1';
+    m.items = m.items || [];
+    m.items.push(debt ? { name: 'دين جديد', debt: true, owed: 0, before: 0, amount: null } : { name: 'بند جديد', amount: null });
+    persist(); render(); return;
+  }
+  if (act === 'del-item') {
+    var k = Number(b.getAttribute('data-i'));
+    if (m.items && m.items[k]) { m.items.splice(k, 1); persist(); render(); }
+    return;
+  }
+  if (act === 'clear-amounts') {
+    (m.items || []).forEach(function (i) { i.amount = null; });
+    persist(); render(); return;
+  }
+  if (act === 'save-pin') { savePin(); return; }
+  if (act === 'skip-pin') { st.pinSkipped = true; pinStage = null; unlocked = true; persist(); render(); return; }
+  if (act === 'enter-pin') { tryEnter(); return; }
+  if (act === 'change-pin') { pinStage = 'change'; pinMsg = ''; render(); return; }
+  if (act === 'cancel-pin') { pinStage = null; pinMsg = ''; render(); return; }
+  if (act === 'remove-pin') { st.pin = null; st.pinSkipped = true; persist(); render(); return; }
+  if (act === 'dismiss-notice') { st.notice = null; persist(); render(); return; }
+  if (act === 'open-month') {
+    var mk = b.getAttribute('data-k');
+    if (st.months[mk]) {
+      st.months[mk].archived = false;
+      st.cur = mk; st.paused = true; sel = null; st.notice = null;
+      tab = 'today';
+      persist(); render();
+    }
+    return;
+  }
+  if (act === 'back-current') {
+    var fromKey = st.cur;
+    st.paused = false;
+    rollover(st, new Date());
+    syncCarry(fromKey, st.cur);
+    sel = null;
+    persist(); render(); return;
+  }
+  if (act === 'copy-backup') { copyBackup(); return; }
+  if (act === 'restore') { doRestore(); return; }
+});
+
+app.addEventListener('input', function (e) {
+  var t = e.target;
+  if (!t || !t.getAttribute) return;
+  var m = st.months[st.cur];
+  if (t.getAttribute('data-cell') !== null) {
+    var k = Number(t.getAttribute('data-cell'));
+    var c = calc(st);
+    var i = idxFor(c);
+    while (m.days.length <= i) m.days.push(emptyRow());
+    var row = m.days[i] ? m.days[i].slice() : emptyRow();
+    row[k] = num(t.value);
+    m.days[i] = row;
+    persist(); refresh(); return;
+  }
+  if (t.id === 'income') { m.income = num(t.value) || 0; persist(); refresh(); return; }
+  if (t.getAttribute('data-item') !== null) {
+    var idx = Number(t.getAttribute('data-item'));
+    var f = t.getAttribute('data-field');
+    var it = m.items && m.items[idx];
+    if (!it) return;
+    if (f === 'name') it.name = t.value;
+    else if (f === 'amount') it.amount = num(t.value);
+    else if (f === 'owed') it.owed = num(t.value) || 0;
+    persist(); refresh(); return;
+  }
+  if (t.id === 'restore-text') { restoreText = t.value; return; }
+});
+
+app.addEventListener('keydown', function (e) {
+  if (e.key !== 'Enter') return;
+  if (e.target && e.target.id === 'pin1' && !pinStage) tryEnter();
+  else if (e.target && e.target.id === 'pin2' && pinStage) savePin();
+});
+
+/* keep the new month's debt opening balance in step after a month is re-opened and closed again */
+function syncCarry(fromKey, toKey) {
+  if (!fromKey || !toKey || fromKey === toKey) return;
+  if (addMonth(fromKey) !== toKey) return;
+  var from = st.months[fromKey], to = st.months[toKey];
+  if (!from || !to) return;
+  (from.items || []).forEach(function (fi) {
+    if (!fi.debt) return;
+    (to.items || []).forEach(function (ti) {
+      if (ti.debt && ti.name === fi.name) ti.before = (fi.before || 0) + (fi.amount || 0);
+    });
+  });
+}
+
+/* ---------- render ---------- */
+function render() {
+  if (!storageOK) { renderBlocked(); return; }
+  if (pinStage === 'set' || pinStage === 'change') { renderPinSet(pinStage === 'change'); return; }
+  if (!st.pin && !st.pinSkipped) { pinStage = 'set'; renderPinSet(false); return; }
+  if (st.pin && !unlocked) { renderPinEnter(); return; }
+  renderApp();
+}
+
+/* ---------- start ---------- */
+function init() {
+  if (!storageOK) { renderBlocked(); return; }
+  var raw = readRaw();
+  var parsed = null;
+  if (raw) { try { parsed = JSON.parse(raw); } catch (e) { parsed = null; } }
+  if (parsed && validState(parsed)) {
+    st = parsed;
+    if (!st.months[st.cur]) st.cur = Object.keys(st.months).sort().pop();
+    var changed = rollover(st, new Date());
+    if (changed) persist();
+  } else {
+    if (raw) { try { window.localStorage.setItem(KEY + '.broken.' + Date.now(), raw); } catch (e) {} }
+    st = seedState();
+    if (raw) st.notice = { from: null, to: st.cur, total: 0, broken: true };
+    persist();
+  }
+  unlocked = false;
+  render();
+}
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+else init();
+})();
+</script>
+</body>
+</html>
