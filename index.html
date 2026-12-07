@@ -17,6 +17,7 @@
   --accent:#0d5c63; --accent2:#0a484e; --accentsoft:#e6f2f2;
   --good:#0f7a5a; --goodsoft:#eaf6f0;
   --red:#b3261e; --redsoft:#fdecea;
+  --tabred:#9e241d; --tabrose:#a2908f;
   --white:#fff;
   --shadow:0 1px 2px rgba(20,32,42,.05),0 12px 32px -20px rgba(20,32,42,.45);
   --radius:20px;
@@ -83,12 +84,12 @@ h2{font-size:17px;margin:0 0 14px;font-weight:800;color:var(--ink);letter-spacin
   box-shadow:0 -6px 22px -16px rgba(20,32,42,.45),0 -1px 0 rgba(20,32,42,.04);backdrop-filter:saturate(140%) blur(10px)}
 .tabs button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
   min-height:54px;padding:5px 2px;border:0;border-radius:14px;background:transparent;
-  font:inherit;font-size:11.5px;font-weight:700;color:#8b959d;cursor:pointer;transition:background .16s ease,color .16s ease}
+  font:inherit;font-size:11.5px;font-weight:700;color:#a2908f;cursor:pointer;transition:background .16s ease,color .16s ease}
 .tabs button svg{width:21px;height:21px;display:block;opacity:.85}
-.tabs button.on{color:var(--white);background:var(--accent);box-shadow:0 8px 18px -12px rgba(13,92,99,.8)}
+.tabs button.on{color:var(--white);background:var(--tabred);box-shadow:0 8px 18px -12px rgba(146,32,26,.55)}
 .tabs button.on svg{opacity:1}
 .tabs button.on span{color:var(--white)}
-.tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tabs button:focus-visible{outline:2px solid var(--tabred);outline-offset:2px}
 @media (min-width:700px){
   .tabs{inset-inline:auto;left:50%;transform:translateX(-50%);width:min(560px,calc(100% - 40px));
     bottom:18px;padding:8px;border:1px solid var(--hair);border-radius:20px}
@@ -156,6 +157,8 @@ h2{font-size:17px;margin:0 0 14px;font-weight:800;color:var(--ink);letter-spacin
   border:1px solid var(--hair)}
 .kpi span{color:var(--ink3);font-size:12.5px;font-weight:600}
 .kpi strong{font-size:21px;font-weight:800;font-variant-numeric:tabular-nums}
+.kpi strong.neg{color:var(--red)}
+.kpi .kpi-sub{font-style:normal;color:var(--ink3);font-size:11.5px;font-weight:600;line-height:1.45}
 
 /* ---- rows ---- */
 .rows{margin:0;padding:0;list-style:none}
@@ -247,6 +250,12 @@ function daysInKey(key) { var d = monthStart(key); return new Date(d.getFullYear
 function monthLabel(key) { var p = key.split('-'); return MONTHS[Number(p[1]) - 1] + ' ' + p[0]; }
 function addMonth(key) { var d = monthStart(key); d.setMonth(d.getMonth() + 1, 1); return monthKey(d); }
 function fmt(n) { if (n === null || n === undefined || isNaN(n)) n = 0; return Math.round(n).toLocaleString('en-US'); }
+function allowTxt(n) {
+  if (n === null || n === undefined || n !== n || n === Infinity || n === -Infinity) n = 0;
+  var v = Math.round(n);
+  if (!v) v = 0;
+  return (v < 0 ? '-' : '') + Math.abs(v).toLocaleString('en-US');
+}
 function sumRow(r) { var t = 0; for (var i = 0; i < 5; i++) t += (r && r[i]) ? r[i] : 0; return t; }
 function emptyRow() { return [null, null, null, null, null]; }
 function dayName(key, i) {
@@ -415,6 +424,10 @@ function calc(st) {
   var daysElapsed = st.cur === nowKey ? Math.min(nowD.getDate(), total) : (st.cur < nowKey ? total : 1);
   if (!daysElapsed || daysElapsed < 1) daysElapsed = 1;
   var avgDaily = spent / daysElapsed;
+  var daysLeftInMonth = total - daysElapsed + 1;
+  if (!daysLeftInMonth || daysLeftInMonth < 1) daysLeftInMonth = 1;
+  var allow = (avail - spent) / daysLeftInMonth;
+  if (allow !== allow || allow === Infinity || allow === -Infinity) allow = 0;
   var catTotals = CATS.map(function (_, c) {
     var s = 0; rows.forEach(function (r) { s += (r[c] || 0); }); return s;
   });
@@ -424,6 +437,7 @@ function calc(st) {
     avail: avail, spent: spent, lastLogged: lastLogged, left: left, planned: planned,
     actualDaily: actualDaily, daysLeft: daysLeft, needed: needed, projected: projected,
     daysElapsed: daysElapsed, avgDaily: avgDaily,
+    daysLeftInMonth: daysLeftInMonth, allow: allow,
     catTotals: catTotals
   };
 }
@@ -592,7 +606,7 @@ function todayTab(c) {
   h += '<div class="kpi"><span>المصروف حتى الآن</span><strong id="kpi-spent" dir="ltr">' + fmt(c.spent) + '</strong></div>';
   h += '<div class="kpi"><span>المتوقع آخر الشهر</span><strong id="kpi-proj" dir="ltr">' + fmt(c.projected) + '</strong></div>';
   h += '<div class="kpi"><span>الالتزامات</span><strong id="kpi-commit" dir="ltr">' + fmt(c.commit) + '</strong></div>';
-  h += '<div class="kpi"><span>المتوسط اليومي</span><strong id="kpi-avg" dir="ltr">' + fmt(c.avgDaily) + '</strong></div>';
+  h += '<div class="kpi"><span>المتوسط اليومي</span><strong id="kpi-avg"' + (c.allow < 0 ? ' class="neg"' : '') + ' dir="ltr">' + allowTxt(c.allow) + '</strong><em class="kpi-sub">المسموح تصرفه في اليوم</em></div>';
   h += '</div>';
   h += '<p class="note">محسوبة لحد يوم ' + c.lastLogged + ' من ' + c.total + '. الباقي = الدخل ناقص الالتزامات ناقص المصروف.</p>';
   h += '</div>';
@@ -762,7 +776,9 @@ function refresh() {
   setText('kpi-spent', fmt(c.spent));
   setText('kpi-proj', fmt(c.projected));
   setText('kpi-commit', fmt(c.commit));
-  setText('kpi-avg', fmt(c.avgDaily));
+  setText('kpi-avg', allowTxt(c.allow));
+  var kavg = document.getElementById('kpi-avg');
+  if (kavg) { if (c.allow < 0) kavg.classList.add('neg'); else kavg.classList.remove('neg'); }
   c.catTotals.forEach(function (v, k) { setText('cat-' + k, fmt(v)); });
   setText('cat-total', fmt(c.spent));
   setText('commit-total', '- ' + fmt(c.commit));
