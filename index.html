@@ -479,7 +479,7 @@ function daysTab(c) {
   c.rows.forEach(function (r, i) {
     var t = c.totals[i];
     var detail = t > 0 ? CATS.map(function (cat, k) { return r[k] ? cat + ' ' + r[k] : ''; }).filter(Boolean).join('، ') : 'لسه';
-    h += '<li><span class="nm">' + esc(dayName(st.cur, i)) + '<span class="dt">' + esc(detail) + '</span></span>' +
+    h += '<li data-act="pick-day" data-i="' + i + '"><span class="nm">' + esc(dayName(st.cur, i)) + '<span class="dt">' + esc(detail) + '</span></span>' +
       '<span class="vl" dir="ltr">' + (t > 0 ? fmt(t) : '') + '</span></li>';
   });
   h += '</ul><p class="note">عدّل أي يوم من "النهارده" بزرار السابق والتالي.</p></div>';
@@ -711,6 +711,7 @@ app.addEventListener('click', function (e) {
   if (act === 'tab') { tab = b.getAttribute('data-tab'); render(); return; }
   if (act === 'prev') { var c1 = calc(st); sel = Math.max(0, idxFor(c1) - 1); render(); return; }
   if (act === 'next') { var c2 = calc(st); sel = Math.min(c2.total - 1, idxFor(c2) + 1); render(); return; }
+  if (act === 'pick-day') { sel = Number(b.getAttribute('data-i')); tab = 'today'; render(); return; }
   if (act === 'add-item') {
     var debt = b.getAttribute('data-debt') === '1';
     m.items = m.items || [];
